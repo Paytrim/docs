@@ -123,6 +123,35 @@
         </p>
 
         <div class="entry">
+            <h2>2026-12-04</h2>
+            <ul>
+                <li><strong>Stores can have e-commerce.</strong> A store in <code>add-merchant</code> or
+                    POST <code>Merchant/store</code> takes <code>eCommerce</code>, <code>websiteUrl</code> and
+                    <code>termsAndConditionsUrl</code>. A store with <code>eCommerce</code> true needs both
+                    addresses. Your client may switch on e-commerce only after Paytrim has approved it; otherwise
+                    the answer is 403 with code <code>EcomNotAllowed</code>. Ask Paytrim support.</li>
+                <li><strong>E-commerce is set only when the store is created.</strong> A PATCH that changes a
+                    store's <code>eCommerce</code> answers 400 with code <code>EcomSetOnlyAtCreation</code>.
+                    Contact Paytrim support to change it.</li>
+                <li><strong>Stores show their e-commerce status.</strong> <code>Store</code> has
+                    <code>eCommerceStatus</code> (<code>Inactive</code>, <code>Pending</code> or
+                    <code>Active</code>), <code>websiteUrl</code> and <code>termsAndConditionsUrl</code>.
+                    <code>Merchant/status</code> now lists the company's stores in <code>stores</code>. The new
+                    fields are nullable.</li>
+                <li><strong>Onboarding without a payment terminal.</strong> <code>add-merchant</code> accepts an
+                    empty terminals list when every store has <code>eCommerce</code> true. Otherwise it answers
+                    400 with code <code>TerminalRequired</code>.</li>
+                <li><strong>Refusals carry a stable <code>code</code>.</strong> The e-commerce, website, terms
+                    and conditions link and terminal refusals, and the 409 below, have a <code>code</code> beside
+                    the <code>title</code>. Match on the code, not on the text. The codes are listed under
+                    <code>ExternalErrorResponse</code> in the API reference. Other errors have no code.</li>
+                <li><strong>New 409 for a company that cannot be used right now.</strong> Every Merchant and
+                    Transactions endpoint for a company can answer 409 with code
+                    <code>CompanyAccessUnresolved</code>. Retrying does not help; contact Paytrim support.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
             <h2>2026-10-28</h2>
             <ul>
                 <li><strong>404 "Company not found" for companies not available to you.</strong>
