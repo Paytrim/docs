@@ -123,6 +123,25 @@
         </p>
 
         <div class="entry">
+            <h2>2026-12-17</h2>
+            <ul>
+                <li><strong><code>eCommerce</code> is the store's type.</strong> <code>true</code> makes an e-com
+                    store and <code>false</code> a terminal store. The type is chosen when the store is created and
+                    cannot be changed later, also not by Paytrim support: add a new store for the other type. A PATCH
+                    may leave <code>eCommerce</code> out or send the current value; a different value answers 400 with
+                    code <code>EcomSetOnlyAtCreation</code>, whose text changed (the code is the same).</li>
+                <li><strong>An e-com store keeps <code>eCommerce</code> true when its connection is off.</strong>
+                    Paytrim can switch a store's connection to the online payment gateway off and on again; the
+                    API cannot. While it is off, <code>eCommerceStatus</code> is <code>Inactive</code>.</li>
+                <li><strong>New section "E-commerce stores" in the API reference.</strong> It describes the whole
+                    flow in one place: approval by Paytrim (otherwise 403 <code>EcomNotAllowed</code>), the website
+                    and terms link, <code>eCommerceStatus</code> from <code>Pending</code> to <code>Active</code>,
+                    and that Paytrim support gives you the store's API key for online payments when the store is
+                    <code>Active</code>.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
             <h2>2026-12-04</h2>
             <ul>
                 <li><strong>Stores can have e-commerce.</strong> A store in <code>add-merchant</code> or
